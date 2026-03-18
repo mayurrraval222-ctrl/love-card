@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Quiz 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  text-align: center;
+}
+
+/* Card */
+.card {
+  width: 350px;
+  padding: 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+button {
+  margin: 8px;
+  padding: 10px 15px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1e4d;
+}
+
+/* Result */
+#result {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2 id="question">Click Start 💕</h2>
+
+  <div id="answers" class="hidden">
+    <button onclick="checkAnswer(0)">Option 1</button>
+    <button onclick="checkAnswer(1)">Option 2</button>
+    <button onclick="checkAnswer(2)">Option 3</button>
+  </div>
+
+  <button id="startBtn" onclick="startQuiz()">Start 💖</button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+let q = 0;
+
+const questions = [
+  {
+    question: "Who loves you the most? 💕",
+    options: ["Me 😎", "Your BF ❤️", "No one 😒"],
+    correct: 1,
+    love: "Correct 😍 because I love you more than anything 💖",
+    wrong: "Wrong 😏 but still I love you the most 💕"
+  },
+  {
+    question: "Who is the cutest? 🥺",
+    options: ["You 💖", "Me 😎", "Both 😍"],
+    correct: 0,
+    love: "Yesss my cute baby 💕 Happy Birthday ❤️",
+    wrong: "Aree wrong 😄 but still you are my cutie 💖"
+  },
+  {
+    question: "Will you stay with me forever? 💍",
+    options: ["Yes ❤️", "Of course 💖", "No 😒"],
+    correct: 1,
+    love: "Awww I knew it 🥺 I love you forever 💕",
+    wrong: "No option for leaving 😏 you are mine forever 💖"
+  }
+];
+
+function startQuiz() {
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("answers").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  document.getElementById("result").innerText = "";
+  let current = questions[q];
+  document.getElementById("question").innerText = current.question;
+
+  let buttons = document.querySelectorAll("#answers button");
+  buttons.forEach((btn, i) => {
+    btn.innerText = current.options[i];
+  });
+}
+
+function checkAnswer(index) {
+  let current = questions[q];
+
+  if(index === current.correct) {
+    document.getElementById("result").innerText = current.love;
+  } else {
+    document.getElementById("result").innerText = current.wrong;
+  }
+
+  q++;
+
+  if(q < questions.length) {
+    setTimeout(loadQuestion, 2000);
+  } else {
+    setTimeout(() => {
+      document.getElementById("question").innerText = "Happy Birthday My Love ❤️";
+      document.getElementById("answers").style.display = "none";
+    }, 2500);
+  }
+}
+</script>
+
+</body>
+</html>
